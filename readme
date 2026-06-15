@@ -1,0 +1,69 @@
+# Hotel Nebula
+
+Modelo de banco de dados relacional desenvolvido para um sistema de gestão hoteleira, responsável por controlar hóspedes, reservas, hospedagens, pagamentos e avaliações.
+
+## Descrição das Entidades
+
+### HÓSPEDE
+
+Armazena as informações dos clientes que utilizam os serviços do hotel, incluindo nome, CPF, e-mail e telefone. Esses dados permitem a identificação e o contato com cada hóspede.
+
+### FUNCIONÁRIO
+
+Contém os dados dos colaboradores do hotel. Essa entidade é utilizada para registrar quais funcionários são responsáveis pelos processos de reserva, check-in e demais operações do sistema.
+
+### QUARTO
+
+Representa as acomodações disponíveis no hotel. Armazena informações como número do quarto, categoria, valor da diária e situação atual (disponível ou ocupado).
+
+### RESERVA
+
+Registra as solicitações de hospedagem realizadas pelos hóspedes antes da chegada ao hotel. Inclui informações como datas de entrada e saída previstas, além do valor total estimado da estadia.
+
+### HOSPEDAGEM
+
+Representa a estadia efetiva do hóspede após a realização do check-in. Armazena os horários reais de entrada e saída, servindo como confirmação da utilização da reserva.
+
+### PAGAMENTO
+
+Responsável pelo controle financeiro das hospedagens. Registra valores pagos, método de pagamento utilizado (Pix, cartão ou dinheiro), status da transação e emissão de nota fiscal.
+
+### AVALIAÇÃO
+
+Armazena o feedback fornecido pelos hóspedes após o encerramento da hospedagem. Permite registrar uma nota de satisfação e comentários sobre a experiência no hotel.
+
+---
+
+## Relacionamentos
+
+### HÓSPEDE → RESERVA (1:N)
+
+Um hóspede pode realizar diversas reservas ao longo do tempo, porém cada reserva está vinculada a apenas um hóspede.
+
+### QUARTO → RESERVA (1:N)
+
+Um quarto pode ser reservado várias vezes em períodos diferentes. Entretanto, cada reserva está associada a um único quarto.
+
+### FUNCIONÁRIO → RESERVA (1:N)
+
+Um funcionário pode registrar múltiplas reservas, enquanto cada reserva é cadastrada por apenas um funcionário.
+
+### RESERVA → HOSPEDAGEM (1:1)
+
+Quando o hóspede realiza o check-in, a reserva é convertida em uma hospedagem. Cada reserva gera somente uma hospedagem.
+
+### FUNCIONÁRIO → HOSPEDAGEM (1:N)
+
+Um funcionário pode realizar o check-in de vários hóspedes, mas cada hospedagem possui apenas um funcionário responsável pelo registro.
+
+### HOSPEDAGEM → PAGAMENTO (1:N)
+
+Uma hospedagem pode possuir um ou mais pagamentos, permitindo, por exemplo, o parcelamento ou divisão dos valores. Cada pagamento pertence a uma única hospedagem.
+
+### HOSPEDAGEM → AVALIAÇÃO (1:1)
+
+Cada hospedagem pode receber apenas uma avaliação, garantindo que uma mesma estadia não seja avaliada mais de uma vez.
+
+### HÓSPEDE → AVALIAÇÃO (1:N)
+
+Um hóspede pode realizar diversas avaliações ao longo de diferentes hospedagens, mas cada avaliação é associada a apenas um hóspede.
